@@ -1,0 +1,131 @@
+:root {
+  color-scheme: dark;
+  --bg: #151414;
+  --paper: #e9e1d5;
+  --muted: #a29a91;
+  --line: #3c3734;
+  --accent: #c7a98b;
+  --serif: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--paper);
+  font: 16px/1.65 var(--sans);
+}
+[hidden] { display: none !important; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 5px;
+}
+a:hover { color: var(--accent); }
+.skip-link { position: absolute; left: 12px; top: -100px; background: var(--paper); color: var(--bg); padding: .5rem 1rem; z-index: 5; }
+.skip-link:focus { top: 12px; }
+.site-header {
+  width: min(1120px, calc(100% - 100px));
+  margin: 0 auto;
+  padding: 27px 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.wordmark { font: 28px/1.2 var(--serif); letter-spacing: -.055em; white-space: nowrap; }
+.period { color: var(--accent); }
+nav { display: flex; align-items: center; gap: 30px; font-size: 12px; letter-spacing: .045em; }
+nav a { color: var(--muted); padding: 5px 0; border-bottom: 1px solid transparent; }
+nav a[aria-current] { color: var(--paper); border-color: var(--accent); }
+main { flex: 1; min-width: 0; outline: none; }
+.wrap { max-width: 800px; margin-inline: auto; padding-inline: 28px; }
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 560px;
+  display: grid; place-items: center; padding: 64px 24px 80px;
+  background: radial-gradient(ellipse at 50% 43%, #2a2420 0%, #1c1918 32%, var(--bg) 70%);
+  text-align: center;
+}
+.hero::before {
+  content: ""; position: absolute; z-index: -1; width: 390px; height: 390px;
+  border: 1px solid #8b756422; border-radius: 50%; top: 49%; left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 44px #bba28a09, 0 0 0 88px #c4a38405;
+}
+.hero-inner { max-width: 720px; }
+.eyebrow {
+  margin: 0 0 23px; color: var(--muted); font: 10px/1.5 var(--sans);
+  text-transform: uppercase; letter-spacing: .29em;
+}
+.hero h1 { font: 400 clamp(86px, 14vw, 174px)/.93 var(--serif); letter-spacing: -.075em; margin: 0 -.05em 25px 0; }
+.tagline { font: italic clamp(19px, 3vw, 25px)/1.5 var(--serif); color: #bfb1a4; margin: 0 0 42px; }
+.hero-link {
+  display: inline-flex; gap: 22px; align-items: center;
+  color: var(--paper); font-size: 12px; letter-spacing: .07em; padding-bottom: 7px;
+  border-bottom: 1px solid #8e7761;
+}
+.hero-link span { font-size: 15px; color: var(--accent); }
+.hero-rule { position: absolute; bottom: 0; width: 1px; height: 45px; background: linear-gradient(transparent, var(--accent)); opacity: .7; }
+.archive-preview { padding-top: 40px; padding-bottom: 88px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.section-heading h2 { font: 400 34px/1.3 var(--serif); margin: 0 0 20px; letter-spacing: -.025em; }
+.subtle-link { font-size: 12px; color: var(--muted); }
+.poem-list { border-top: 1px solid var(--line); }
+.poem-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  border-bottom: 1px solid var(--line); padding: 20px 0;
+}
+.poem-row:hover .row-title, .poem-row:hover .row-arrow { color: var(--accent); }
+.row-title { font: 400 28px/1.25 var(--serif); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.row-meta { color: var(--muted); font-size: 11px; margin-top: 6px; }
+.row-arrow { color: var(--muted); font-size: 18px; flex-shrink: 0; }
+.empty { margin: 0; color: var(--muted); font-style: italic; font-family: var(--serif); padding: 24px 0; }
+.inner-page { padding-top: 80px; padding-bottom: 100px; min-height: 68vh; }
+.page-intro { margin: 25px 0 48px; }
+.page-intro h1 { font: 400 clamp(56px, 10vw, 96px)/1.04 var(--serif); letter-spacing: -.065em; margin: 0 0 17px; overflow-wrap: anywhere; }
+.page-intro p { font: italic 21px/1.5 var(--serif); color: var(--muted); margin: 0; }
+.archive-tools { display: flex; gap: 14px; align-items: end; position: relative; margin-bottom: 25px; }
+.archive-tools label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+input, select {
+  background: transparent; color: var(--paper); border: 1px solid var(--line); border-radius: 0;
+  font: 14px/1.5 var(--sans); padding: 12px 14px; min-width: 0;
+}
+input { flex: 1; width: 100%; }
+input::placeholder { color: var(--muted); }
+select { max-width: 45%; }
+select option { background: var(--bg); }
+.back-link { color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.reading-page { max-width: 730px; padding: 72px 28px 100px; margin-inline: auto; min-height: 70vh; }
+.poem-header { margin: 64px 0 39px; }
+.poem-header .eyebrow { margin-bottom: 15px; }
+.poem-header h1 { font: 400 clamp(42px, 7vw, 72px)/1.1 var(--serif); letter-spacing: -.045em; margin: 0; overflow-wrap: anywhere; }
+.poem-body { font: 400 clamp(20px, 3vw, 24px)/1.85 var(--serif); color: var(--paper); white-space: pre-wrap; overflow-wrap: anywhere; }
+.signature { color: var(--muted); font: italic 17px/1.4 var(--serif); margin: 50px 0; }
+.reading-back { display: inline-block; border-top: 1px solid var(--line); padding-top: 15px; }
+.about-name { font: 400 32px/1.2 var(--serif); margin: 0 0 15px; }
+#about-copy { color: var(--muted); font: 21px/1.8 var(--serif); white-space: pre-wrap; }
+.site-footer {
+  margin: auto auto 0; width: min(1120px, calc(100% - 100px)); padding: 25px 0 35px;
+  display: flex; justify-content: space-between; gap: 20px;
+  color: var(--muted); border-top: 1px solid var(--line); font-size: 11px;
+}
+.noscript { margin: 1rem 2rem; color: var(--muted); }
+@media (max-width: 620px) {
+  .site-header, .site-footer { width: calc(100% - 40px); }
+  .site-header { padding-block: 21px; gap: 12px; }
+  .wordmark { font-size: 25px; }
+  nav { gap: 14px; font-size: 11px; letter-spacing: 0; }
+  .hero { min-height: 460px; padding: 50px 20px 65px; }
+  .hero::before { width: 270px; height: 270px; }
+  .wrap, .reading-page { padding-inline: 20px; }
+  .archive-preview { padding-top: 30px; padding-bottom: 55px; }
+  .inner-page { padding-top: 45px; padding-bottom: 65px; }
+  .reading-page { padding-top: 45px; }
+  .poem-header { margin-top: 41px; }
+  .archive-tools { flex-wrap: wrap; }
+  input, select { max-width: 100%; flex: 1 1 100%; }
+  .row-title { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

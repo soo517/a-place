@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151414">
+  <meta name="description" content="A Place — a personal poetry archive by Eunsoo Lee.">
+  <title>A Place — Eunsoo Lee</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#home">A Place<span class="period">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#poems" data-nav="poems">Poems</a>
+      <a href="#collections" data-nav="collections">Collections</a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page home" id="home-view">
+      <div class="hero">
+        <div class="hero-inner">
+          <p class="eyebrow">Poetry by Eunsoo Lee</p>
+          <h1>A Place<span class="period">.</span></h1>
+          <p class="tagline">For all that my heart cannot contain.</p>
+          <a class="hero-link" href="#poems">Enter the archive <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="hero-rule" aria-hidden="true"></span>
+      </div>
+      <section class="archive-preview wrap" aria-labelledby="recent-heading">
+        <div class="section-heading">
+          <h2 id="recent-heading">Recent poems</h2>
+          <a href="#poems" class="subtle-link">View all <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="recent-list" class="poem-list" aria-live="polite">
+          <p class="empty">Loading the archive…</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="page wrap inner-page" id="poems-view" hidden>
+      <div class="page-intro">
+        <h1>Poems<span class="period">.</span></h1>
+        <p>All my words, in one place.</p>
+      </div>
+      <div class="archive-tools">
+        <label class="search-label" for="poem-search">Search poems</label>
+        <input id="poem-search" type="search" placeholder="Search by title or collection" autocomplete="off">
+        <label class="filter-label" for="collection-filter">Collection</label>
+        <select id="collection-filter"><option value="">All collections</option></select>
+      </div>
+      <div id="archive-list" class="poem-list" aria-live="polite"></div>
+    </section>
+
+    <section class="page wrap inner-page" id="collections-view" hidden>
+      <div class="page-intro">
+        <h1>Collections<span class="period">.</span></h1>
+        <p>Poems that belong together.</p>
+      </div>
+      <div id="collection-list" class="poem-list" aria-live="polite"></div>
+    </section>
+
+    <section class="page wrap inner-page" id="collection-view" hidden>
+      <a href="#collections" class="back-link">← Collections</a>
+      <div class="page-intro"><h1 id="collection-title"></h1></div>
+      <div id="collection-poems" class="poem-list"></div>
+    </section>
+
+    <article class="page reading-page" id="poem-view" hidden>
+      <a href="#poems" class="back-link">← All poems</a>
+      <header class="poem-header">
+        <p id="poem-meta" class="eyebrow"></p>
+        <h1 id="poem-title"></h1>
+      </header>
+      <div id="poem-body" class="poem-body"></div>
+      <p class="signature">— Eunsoo Lee</p>
+      <a href="#poems" class="back-link reading-back">← Return to the archive</a>
+    </article>
+
+    <section class="page wrap inner-page about" id="about-view" hidden>
+      <div class="page-intro">
+        <h1>About<span class="period">.</span></h1>
+      </div>
+      <p class="about-name">Eunsoo Lee</p>
+      <div id="about-copy">A Place is a personal archive of poems.</div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span>© <span id="year">2026</span> Eunsoo Lee</span>
+    <a href="#home">A Place.</a>
+  </footer>
+  <noscript><p class="noscript">Enable JavaScript to browse the poetry archive.</p></noscript>
+</body>
+</html>

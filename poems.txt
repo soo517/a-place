@@ -1,0 +1,11 @@
+# A Place — poetry archive
+# Add your poems using the format below. Remove the # from the example
+# or paste a fresh entry. Add === between poems. No programming needed.
+#
+# Title: Your poem title
+# Collection: Your collection name (optional)
+# Date: 2026-12-17 (optional, YYYY-MM-DD)
+# ---
+# Paste the poem here, preserving your original lines and blank lines.
+#
+# ===
